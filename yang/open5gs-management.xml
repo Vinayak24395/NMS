@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<open5gs xmlns="urn:example:open5gs:management">
+
+  <deployment-name>Open5GS-Lab</deployment-name>
+
+  <network>
+    <mcc>001</mcc>
+    <mnc>01</mnc>
+    <tac>1</tac>
+  </network>
+
+  <components>
+    <component>
+      <name>amf</name>
+      <enabled>true</enabled>
+      <description>Access and Mobility Management</description>
+    </component>
+    <component>
+      <name>smf</name>
+      <enabled>true</enabled>
+      <description>Session Management</description>
+    </component>
+    <component>
+      <name>upf</name>
+      <enabled>true</enabled>
+      <description>User Plane Function</description>
+    </component>
+  </components>
+
+  <monitoring>
+    <snmp-enabled>false</snmp-enabled>
+    <poll-interval-seconds>30</poll-interval-seconds>
+  </monitoring>
+
+</open5gs>

@@ -1,0 +1,122 @@
+module open5gs-management {
+    yang-version 1.1;
+
+    namespace "urn:example:open5gs:management";
+    prefix ogs;
+
+    organization
+        "Open5GS Management Prototype";
+
+    description
+        "A demonstration YANG model for managing selected
+         Open5GS core network settings.";
+
+    revision 2026-10-12 {
+        description
+            "Initial version of the management model.";
+    }
+
+    container open5gs {
+        description
+            "Management settings for the Open5GS lab.";
+
+        leaf deployment-name {
+            type string;
+            default "Open5GS-Lab";
+            description
+                "Name of this 5G core deployment.";
+        }
+
+        container network {
+            description
+                "Basic mobile network configuration.";
+
+            leaf mcc {
+                type string {
+                    length "3";
+                    pattern '[0-9]{3}';
+                }
+                default "001";
+                description
+                    "Mobile Country Code.";
+            }
+
+            leaf mnc {
+                type string {
+                    length "2..3";
+                    pattern '[0-9]{2,3}';
+                }
+                default "01";
+                description
+                    "Mobile Network Code.";
+            }
+
+            leaf tac {
+                type uint32 {
+                    range "1..16777215";
+                }
+                default 1;
+                description
+                    "Tracking Area Code.";
+            }
+        }
+
+        container components {
+            description
+                "Management settings for core network functions.";
+
+            list component {
+                key "name";
+
+                leaf name {
+                    type enumeration {
+                        enum amf;
+                        enum smf;
+                        enum upf;
+                        enum nrf;
+                        enum ausf;
+                        enum udm;
+                        enum udr;
+                        enum pcf;
+                    }
+                    description
+                        "Name of the network function.";
+                }
+
+                leaf enabled {
+                    type boolean;
+                    default true;
+                    description
+                        "Whether the component is enabled in this model.";
+                }
+
+                leaf description {
+                    type string;
+                    description
+                        "Human-readable component description.";
+                }
+            }
+        }
+
+        container monitoring {
+            description
+                "Settings for the prototype monitoring layer.";
+
+            leaf snmp-enabled {
+                type boolean;
+                default false;
+                description
+                    "Whether SNMP monitoring is requested.";
+            }
+
+            leaf poll-interval-seconds {
+                type uint16 {
+                    range "1..3600";
+                }
+                default 30;
+                description
+                    "Requested monitoring polling interval.";
+            }
+        }
+    }
+}

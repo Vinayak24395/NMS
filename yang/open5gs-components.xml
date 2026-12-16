@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<open5gs xmlns="urn:example:open5gs:management">
+  <components>
+    <component>
+      <name>amf</name>
+      <enabled>true</enabled>
+      <description>Access and Mobility Management</description>
+    </component>
+    <component>
+      <name>smf</name>
+      <enabled>true</enabled>
+      <description>Session Management</description>
+    </component>
+    <component>
+      <name>upf</name>
+      <enabled>true</enabled>
+      <description>User Plane Function</description>
+    </component>
+  </components>
+</open5gs>
